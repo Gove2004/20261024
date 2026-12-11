@@ -21,6 +21,9 @@ coverage/
 # ── AI 原始素材（体积大，只保留精选成品到 public/assets）──
 art/raw/
 art/tmp/
+
+# ── 参赛打包产物（由 tools/pitch + docs + shots 重新生成，不进仓库）──
+art/submit/
 tools/media/.cache/
 
 # ── 测试 / 调试产物 ──

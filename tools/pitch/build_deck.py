@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""路演 PPTX 生成：反向肉鸽《锅巴必须死》—— 锅巴队。
+"""路演 PPTX 生成：反向肉鸽《锅巴必须死》—— 郭峰（个人参赛）。
 
 设计取向：深色底 + 血红/紫罗兰两色，一页一件事，台上照着念就能讲完。
 所有文案都来自 docs/GAME_DESIGN.md 与 README，不临场编卖点。
@@ -91,8 +91,8 @@ text(s, Inches(0.95), Inches(2.3), Inches(11.6), Inches(1.6), "锅巴必须死",
 text(s, Inches(1.0), Inches(3.85), Inches(11.2), Inches(0.9),
      "你是魔王。你连身体都没有。\n把魔物摆好，在五分钟内杀掉来讨伐你的勇者「锅巴」。", 20, VIOLET)
 rule(s, Inches(1.0), Inches(5.25), Inches(3.2), RGBColor(0x33, 0x2C, 0x48), Inches(0.02))
-text(s, Inches(1.0), Inches(5.45), Inches(6), Inches(0.4), "锅巴队 · 郭峰 / 周玉通 / 周家名", 16, INK, True)
-text(s, Inches(1.0), Inches(5.85), Inches(6), Inches(0.4), "WaytoAGI 1024 切磋大会 · 游戏赛道", 13, DIM)
+text(s, Inches(1.0), Inches(5.45), Inches(6), Inches(0.4), "郭峰 · 个人参赛", 16, INK, True)
+text(s, Inches(1.0), Inches(5.85), Inches(9), Inches(0.4), "开放引力 OPC 先锋挑战赛（盐城站）· 灵感成真 · AI 应用共创", 13, DIM)
 
 # ---------------------------------------------------------------- 2 一句话（终选简介，逐字）
 s = slide(prs)
@@ -153,29 +153,46 @@ text(s, Inches(1.0), Inches(5.35), Inches(11.2), Inches(1.2),
      "工程：TypeScript(strict) + PixiJS 8 + 固定步长 1/60 逻辑。\n"
      "交付物是一个静态站点，点开链接就能玩，不用装、不用登录。", 15, DIM)
 
-# ---------------------------------------------------------------- 7 宣传图
+# ---------------------------------------------------------------- 7 平台模型接入
+# 规则要求：初赛只交 PPT 时须列明拟用平台模型与接入方案，复赛前完成接入。
+s = slide(prs)
+text(s, Inches(1.0), Inches(0.7), Inches(11), Inches(0.5), "平台模型", 14, BLOOD, True)
+text(s, Inches(1.0), Inches(1.1), Inches(11), Inches(0.7), "让模型进到核心功能里，而不是加个聊天框", 30, INK, True)
+card(s, Inches(1.0), Inches(2.15), Inches(5.4), Inches(2.75), "接入哪一块：内容生产",
+     "七宗罪权能的文案与数值、5 张卡的星级增益、\n魔物属性表，计划交给平台模型生成。\n"
+     "模型出 JSON → Schema 校验 → 越界打回重试 → 落成配置表。", VIOLET)
+card(s, Inches(6.7), Inches(2.15), Inches(5.4), Inches(2.75), "为什么这样接",
+     "运行时零调用：游戏仍是静态站点，不联网、零延迟、零成本。\n"
+     "证据可查：每次调用留模型名、耗时、token 数，配置的 git diff 与记录一一对应。", GOLD)
+text(s, Inches(1.0), Inches(5.15), Inches(11.2), Inches(1.5),
+     "拟用模型：平台模型广场的 Qwen 系列（支持结构化输出），以实际可调用清单为准；密钥走环境变量，不进仓库。\n"
+     "当前进度：接入方案已定，调用尚未开始，复赛前完成接入并留存调用记录。\n"
+     "原有基础：2026-10-24/25 两天完成可玩版本（玩法、渲染、程序化音频）。\n"
+     "赛期新增：平台模型接入方案 + 内容生成管线设计 + 本套提交材料。", 14, DIM)
+
+# ---------------------------------------------------------------- 8 宣传图
 s = slide(prs)
 pic = s.shapes.add_picture("art/pitch/poster-4x3.png", 0, 0, height=H)
 pic.left = int((W - pic.width) / 2)
 
-# ---------------------------------------------------------------- 8 现在能玩
+# ---------------------------------------------------------------- 9 现在能玩
 s = slide(prs)
 text(s, Inches(1.0), Inches(0.7), Inches(11), Inches(0.5), "现状", 14, BLOOD, True)
 text(s, Inches(1.0), Inches(1.1), Inches(11), Inches(0.7), "不是 Demo：完整一局已经跑通", 30, INK, True)
 bullet(s, Inches(1.0), Inches(2.15), Inches(11),
        [("完整 5 分钟一局", "胜负判定、结算数据、再来一局全部闭环；新手教程进局先讲一遍。"),
         ("在线可玩", "https://gove2004.github.io/20261024/ —— 手机横竖屏都能开。"),
-        ("质量门", "冒烟测试 70/70 通过，线上探针 LIVE PASS；20 条规则单测全绿。")],
+        ("质量门", "端到端冒烟测试 71 项过 70 项；20 条规则单测全绿，线上探针 LIVE PASS。")],
        size=18)
 
-# ---------------------------------------------------------------- 9 团队
+# ---------------------------------------------------------------- 10 团队
 s = slide(prs)
-text(s, Inches(1.0), Inches(1.4), Inches(11), Inches(0.5), "锅巴队", 14, BLOOD, True)
-text(s, Inches(1.0), Inches(1.85), Inches(11), Inches(0.8), "郭峰 · 周玉通 · 周家名", 40, INK, True)
+text(s, Inches(1.0), Inches(1.4), Inches(11), Inches(0.5), "个人参赛", 14, BLOOD, True)
+text(s, Inches(1.0), Inches(1.85), Inches(11), Inches(0.8), "郭峰", 40, INK, True)
 rule(s, Inches(1.0), Inches(2.95), Inches(3.0), VIOLET, Inches(0.03))
 text(s, Inches(1.0), Inches(3.25), Inches(11.2), Inches(2.2),
-     "三个人，五天，从策划案写到上线：玩法与数值、战斗 AI、渲染与 UI、美术管线、自动化验证各有人盯。\n"
-     "《锅巴必须死》—— 2026-10-25 · WaytoAGI 1024 切磋大会。", 17, DIM)
+     "一个人，五天，从策划案写到上线：玩法与数值、战斗 AI、渲染与 UI、美术管线、自动化验证全在自己手上。\n"
+     "《锅巴必须死》—— 开放引力 OPC 先锋挑战赛（盐城站）· 灵感成真 · AI 应用共创。", 17, DIM)
 text(s, Inches(1.0), Inches(5.9), Inches(6), Inches(0.5), "谢谢，来玩一局吧：你现在是魔王了。", 20, VIOLET, True)
 
 out = "art/pitch/锅巴必须死-路演.pptx"

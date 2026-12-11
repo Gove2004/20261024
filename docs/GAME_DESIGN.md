@@ -7,7 +7,8 @@
 > **Reverse Roguelike · 反向肉鸽 · 2D 俯视角 · 单局 5 分钟 · 浏览器直接玩**
 
 - 版本：**v2.3**（v2.1：魔王无实体 / 镜头锁定锅巴 / 星级 1–10 / 时间到即判负；v2.2：移除引爆、勇者改纯远程 + 7 主动 14 被动、权能池 10 条、美术改可爱 Q 版平面风；v2.3：环境质感升级、地图事件三选一、打击感（顿帧 + 镜头抖动）、升级回血加血量门槛）
-- 适用赛事：WaytoAGI 1024 切磋大会 · 游戏赛道
+- 适用赛事：开放引力 OPC 先锋挑战赛（盐城站）· 单一赛道「灵感成真 · AI 应用共创」
+  （<https://opencsg.com/academy/hackathon/b71a9b25-cd68-4632-bc0b-22833e18517a>）
 - 配套：`docs/TECH_STACK.md`、`docs/CHARACTER_CARD.md`、`docs/GIT_WORKFLOW.md`
 
 ---
